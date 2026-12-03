@@ -6,7 +6,7 @@
    - Musik (musik/*.mp3): eigener Speicher SW.mcache, siehe music().
    Der Spielstand liegt in localStorage und wird hier nie angefasst. */
 'use strict';
-const SW = {"version":"0.3.0","cache":"fs-0.3.0-78cce3de2c","core":["./","index.html","manifest.webmanifest","icons/icon.svg","icons/icon-192.png","icons/icon-512.png","assets/welt.bin","vendor/three-0.187.0/three.module.js","vendor/three-0.187.0/three.core.js"],"extra":[],"music":["musik/menue-fc7828cf.mp3"],"mcache":"fsm-musik-v1"};
+const SW = {"version":"0.4.0","cache":"fs-0.4.0-9f5b44fa5e","core":["./","index.html","manifest.webmanifest","icons/icon.svg","icons/icon-192.png","icons/icon-512.png","assets/welt.bin","vendor/three-0.187.0/three.module.js","vendor/three-0.187.0/three.core.js"],"extra":[],"music":["musik/menue-fc7828cf.mp3"],"mcache":"fsm-musik-v1"};
 
 self.addEventListener('install', e => {
   // core muss vollständig ankommen; extra (große Bibliotheken) nur versuchen
