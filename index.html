@@ -87,7 +87,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #bfe8ff; fon
   <div id="modal"><div class="card" id="mCard"></div></div>
   <div id="toast"></div>
 </div>
-<script>window.MMETA = {"version":"0.2.0","built":"02.12.2026 23:09","music":{"menue":{"file":"menue-fc7828cf.mp3","gain":0.861}},"credits":[["Idee, Konzept, Architektur, Projektleitung und Tests","M.G."],["Programmiert von","KI Claude Opus 5.5 (Anthropic)"]],"note":"Gesamtmenü der Flauschi-Lernapps: Figur und Name wählen, Laden für Kleidung, Wege zu Klarinette, Englisch, Mathe und Flauschi Land. Sterne und Tickets aus dem Flauschi-Konto auf diesem Gerät. Alle Figuren selbst gestaltet; Bäume, Blumen und Steine in 3D aus den freien Kenney-Paketen (CC0, kenney.nl), 3D mit three.js (MIT). Keine Daten nach außen, keine Werbung, keine Käufe."};</script>
+<script>window.MMETA = {"version":"0.3.0","built":"03.12.2026 20:31","music":{"menue":{"file":"menue-fc7828cf.mp3","gain":0.861}},"credits":[["Idee, Konzept, Architektur, Projektleitung und Tests","M.G."],["Programmiert von","KI Claude Opus 5.5 (Anthropic)"]],"note":"Gesamtmenü der Flauschi-Lernapps: Figur und Name wählen, Laden für Kleidung, Wege zu Klarinette, Englisch, Mathe, Flauschi Land und dem Musik-Garten. Sterne und Tickets aus dem Flauschi-Konto auf diesem Gerät. Alle Figuren selbst gestaltet; Bäume, Blumen und Steine in 3D aus den freien Kenney-Paketen (CC0, kenney.nl), 3D mit three.js (MIT). Keine Daten nach außen, keine Werbung, keine Käufe."};</script>
 <script>/* Flauschi-Konto v1 – gemeinsames Punktekonto aller Flauschi-Lernapps (Klarinette, Englisch, Mathe, …).
    Vertrag: docs/FLAUSCHI_KONTO.md. Diese Datei wird in jede Lern-App unverändert kopiert (Prüfsumme vergleichen).
    Funktioniert nur, wenn alle Apps unter derselben Herkunft laufen: https://jaibai5.github.io/<app>/
@@ -154,7 +154,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #bfe8ff; fon
   root.FlauschiKonto = { KEY: KEY, V: V, read: read, earn: earn, spend: spend, setProfile: setProfile, week: week, onChange: onChange, persist: persist, today: today };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
-<script>/* Flauschi-Menü v1 – Verbindung zwischen dem Gesamtmenü (Start, jaibai5.github.io/flauschi/) und allen Flauschi-Apps.
+<script>/* Flauschi-Menü v2 – Verbindung zwischen dem Gesamtmenü (Start, jaibai5.github.io/flauschi/) und allen Flauschi-Apps.
    Vertrag: docs/FLAUSCHI_MENUE.md. Quelle: Start/shared/menue.js. Jede App kopiert die Datei unverändert (Prüfsumme vergleichen).
    Keine Daten, kein Netz: nur Adressen, Fachfarben und kleine Helfer. Figur und Name liegen im Flauschi-Konto (konto.js).
    - FlauschiMenue.APPS        Fächer und Spiele mit Adresse, Fachfarbe und Himmel (Reihenfolge = Reihenfolge im Menü)
@@ -163,14 +163,16 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #bfe8ff; fon
    - FlauschiMenue.pickURL(id) Adresse „Figur und Name ändern“ im Menü, danach zurück in die App */
 (function (root) {
   'use strict';
-  var V = 1, MENU = '../flauschi/';
+  var V = 2, MENU = '../flauschi/';
   // id = App-Name im Konto (earn), url relativ (alle Seiten liegen unter jaibai5.github.io/)
   // color = Fachfarbe (Knöpfe, Kopfzeile), dark = Schrift auf hellem Grund, sky = Himmel oben/unten in dieser Farbe
   var APPS = [
     { id: 'klarinette', name: 'Klarinette', url: '../flauschi-klarinette/', kind: 'lernen', color: '#ff4f8b', dark: '#b8195a', sky: ['#ff9cc2', '#ffe6f0'] },
     { id: 'englisch', name: 'Englisch', url: '../flauschi-englisch/', kind: 'lernen', color: '#7b5cff', dark: '#4b2fc4', sky: ['#a996ff', '#ece7ff'] },
     { id: 'mathe', name: 'Mathe', url: '../flauschi-mathe/', kind: 'lernen', color: '#12b3a3', dark: '#0a7a6f', sky: ['#62d9cb', '#dcf8f3'] },
-    { id: 'flauschi-land', name: 'Flauschi Land', url: '../flauschi-land/', kind: 'spielen', color: '#ffa424', dark: '#b8650a', sky: ['#ffcd6a', '#fff4d9'] }
+    { id: 'flauschi-land', name: 'Flauschi Land', url: '../flauschi-land/', kind: 'spielen', color: '#ffa424', dark: '#b8650a', sky: ['#ffcd6a', '#fff4d9'] },
+    // v2: Musik-Garten (Lieder hören, tanzen; verdient nichts)
+    { id: 'musik', name: 'Musik', url: '../flauschi-musik/', kind: 'musik', color: '#9bd43a', dark: '#4f8a12', sky: ['#c3ec84', '#f4fde6'] }
   ];
   var HOME = { id: 'menue', name: 'Menü', color: '#3fa9f5', dark: '#1d6fae', sky: ['#7fd0ff', '#e3f6ff'] };
 
@@ -807,7 +809,7 @@ K3D.CHAR_IDS = ['alpaka', 'dino', 'fuchs', 'robo'];
 })();
 </script>
 <script>/* Flauschi Menü · 3D (three.js über k3d.js aus Flauschi Land/Klarinette).
-   Eine schwebende Insel im Himmel: Figur des Kindes, je Fach eine Station mit eigenem 3D-Symbol, Regenbogen-Tor zu Flauschi Land, Marktstand (Laden).
+   Eine schwebende Insel im Himmel: Figur des Kindes, je Fach eine Station mit eigenem 3D-Symbol, Regenbogen-Tor zu Flauschi Land, Musik-Brunnen, Marktstand (Laden).
    Alle Knöpfe sind 3D-Tasten (Sockel + Kappe, die sich beim Drücken einsenkt). Knöpfe der Kopfzeile hängen an der Kamera (HUD).
    M3D.init(el, onAct) baut die Bühne; M3D.mode('home'|'wer'|'laden', opt) wechselt die Ansicht; onAct(act, data, obj) meldet Tipps. */
 (function () {
@@ -957,6 +959,19 @@ function abacus() {
   g.add(at(box(0.16, 0.06, 0.4, W, { lw: 0.012 }), -0.58, -0.5, 0), at(box(0.16, 0.06, 0.4, W, { lw: 0.012 }), 0.58, -0.5, 0));
   return g;
 }
+// Musik-Garten: kleiner Brunnen mit goldener Note und zwei bunten Notenblasen
+function musicFountain() {
+  const g = grp(), S1 = 0xe9dfcf;
+  g.add(at(cyl(0.5, 0.55, 0.26, S1, { lw: 0.014, seg: 20 }), 0, 0, 0));
+  const w = new T.Mesh(new T.CircleGeometry(0.44, 20), lam(0x6fd3f5, { flatShading: false, emissive: 0x1a5a78 })); w.rotation.x = -Math.PI / 2; w.position.y = 0.135; g.add(w);
+  g.add(at(cyl(0.07, 0.09, 0.42, S1, { lw: 0.01 }), 0, 0.3, 0));
+  g.add(at(cyl(0.26, 0.12, 0.09, S1, { lw: 0.01, seg: 16 }), 0, 0.53, 0));
+  const jet = at(ell(0.07, 0.16, 0.07, 0xbdefff, { line: false, t: 0.8 }), 0, 0.68, 0); g.add(jet); g.jet = jet;
+  const n = grp(at(ell(0.11, 0.085, 0.08, 0xffcf2e, { e: 0x664400, ei: 0.35, lw: 0.01 }), 0, 0, 0), at(box(0.03, 0.4, 0.03, 0xffcf2e, { e: 0x664400, ei: 0.35, lw: 0.008 }), 0.09, 0.2, 0));
+  const f = at(box(0.14, 0.05, 0.03, 0xffcf2e, { e: 0x664400, ei: 0.35, lw: 0.008 }), 0.15, 0.36, 0); f.rotation.z = -0.55; n.add(f); n.position.y = 0.95; g.add(n); g.gnote = n;
+  g.bubs = [[0xff6b8a, -0.5], [0x4fc3f7, 0.5]].map(([c, x]) => { const b = at(new T.Mesh(sph(16), new T.MeshPhongMaterial({ color: c, transparent: true, opacity: 0.4, shininess: 90, depthWrite: false })), x, 0.7, 0.15); b.scale.setScalar(0.17); b.home = b.position.y; g.add(b); return b; });
+  g.position.y = -0.38; return g;
+}
 function goldStar(R) {
   const g = new T.ExtrudeGeometry(starShape(R, R * 0.45), { depth: R * 0.25, bevelEnabled: true, bevelThickness: R * 0.08, bevelSize: R * 0.06, bevelSegments: 2 }); g.center();
   return mesh(g, 0xffcf2e, { e: 0x664400, ei: 0.35, lw: R * 0.06 });
@@ -1075,7 +1090,7 @@ function island(scene) {
 
 /* ---------- Stationen auf der Insel ---------- */
 // Lage (x, z) der Stationen auf der Insel; Figur steht vorn links
-const POS = { fig: [-4.15, 2.35], klarinette: [-1.55, 1.9], englisch: [1.15, 2.25], mathe: [3.95, 1.9], 'flauschi-land': [2.55, -3.0], laden: [-2.75, -2.7] };
+const POS = { fig: [-4.15, 2.35], klarinette: [-1.55, 1.9], englisch: [1.15, 2.25], mathe: [3.95, 1.9], 'flauschi-land': [2.55, -3.0], laden: [-2.75, -2.7], musik: [-0.6, -3.35] };
 function station(id, M, o) {
   const g = new T.Group(); g.userData = { act: o.act, data: { id }, station: id }; const [x, z] = POS[id]; g.position.set(x, 0, z);
   let sym = null;
@@ -1084,6 +1099,8 @@ function station(id, M, o) {
     sym = id === 'klarinette' ? clarinet() : id === 'englisch' ? abcBlocks() : abacus();
     sym.position.y = 1.25; sym.scale.setScalar(id === 'mathe' ? 0.8 : 0.88); g.add(sym);
     const sh = new T.Mesh(new T.CircleGeometry(0.55, 24), new T.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.12, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.y = 0.45; g.add(sh); g.shadowDisc = sh;
+  } else if (o.kind === 'musik') {
+    g.add(pedestal(M.color)); sym = musicFountain(); sym.scale.setScalar(1.35); sym.position.y = 0.45 + 0.38 * 1.35; g.add(sym);
   } else if (id === 'flauschi-land') { sym = rainbowGate(2.1); g.add(sym); }
   else { sym = stall(); g.add(sym); }
   g.sym = sym; g.kindL = o.kind === 'lernen';
@@ -1098,7 +1115,8 @@ function station(id, M, o) {
     if (sym.star) { sym.star.rotation.y = t * 1.2; sym.star.position.y = 2.1 * 1.18 + Math.sin(t * 2) * 0.06; }
     if (sym.portal) sym.portal.material.opacity = 0.65 + Math.sin(t * 2.4) * 0.25;
     if (sym.crown) sym.crown.rotation.y = t * 0.8;
-    if (g.hop > 0) { g.hop = Math.max(0, g.hop - dt); const s = 1 + Math.sin((1 - g.hop / 0.45) * Math.PI) * 0.12; sym.scale.setScalar((g.kindL ? (id === 'mathe' ? 0.8 : 0.88) : 1) * s); }
+    if (sym.gnote) { sym.gnote.rotation.y = t * 1.1; sym.gnote.position.y = 0.95 + Math.sin(t * 2.2) * 0.06; sym.jet.scale.y = 0.16 + Math.sin(t * 7) * 0.03; sym.bubs.forEach((b, i) => { b.position.y = b.home + Math.sin(t * 1.7 + i * 2) * 0.08; }); }
+    if (g.hop > 0) { g.hop = Math.max(0, g.hop - dt); const s = 1 + Math.sin((1 - g.hop / 0.45) * Math.PI) * 0.12; sym.scale.setScalar((g.kindL ? (id === 'mathe' ? 0.8 : 0.88) : o.kind === 'musik' ? 1.35 : 1) * s); }
   };
   return g;
 }
@@ -1187,7 +1205,7 @@ M3D.clearBtns = () => { ST.btns = []; };
 M3D.buildHome = d => {
   V.home.clear(); V.hudHome.clear(); prune(); ST.st = {};
   d.apps.forEach(a => {
-    const s = station(a.id, a, { kind: a.kind, act: 'open', text: a.text, sub: a.sub, icon: a.icon, pw: a.id === 'flauschi-land' ? 2.5 : 1.9, ph: a.id === 'flauschi-land' ? 0.82 : 0.66, py: a.id === 'flauschi-land' ? 0.95 : 0.55, pz: a.id === 'flauschi-land' ? 0.35 : 1.02 });
+    const s = station(a.id, a, { kind: a.kind, act: 'open', text: a.text, sub: a.sub, icon: a.icon, pw: a.id === 'flauschi-land' ? 2.5 : a.kind === 'musik' ? 2.2 : 1.9, ph: a.id === 'flauschi-land' ? 0.82 : a.kind === 'musik' ? 0.78 : 0.66, py: a.id === 'flauschi-land' ? 0.95 : 0.55, pz: a.id === 'flauschi-land' ? 0.35 : 1.02 });
     V.home.add(s); reg(s); ST.st[a.id] = s;
   });
   const ld = station('laden', { color: 0xff6b5a }, { kind: 'laden', act: 'laden', text: 'Laden', sub: d.laden.sub, icon: '🛍️', pw: 2.3, ph: 0.8, py: 0.55, pz: 1.0 });
@@ -1319,7 +1337,7 @@ const MU = window.FlauschiMusik || null;
 const musicOn = () => !!(MU && MU.settings().on);
 const playMenuMusic = () => { if (MU && META.music && META.music.menue) MU.play(META.music.menue); };
 const APP = 'menue';
-const ICON = { klarinette: '🎵', englisch: '💬', mathe: '🔢', 'flauschi-land': '🌈' };
+const ICON = { klarinette: '🎵', englisch: '💬', mathe: '🔢', 'flauschi-land': '🌈', musik: '🎶' };
 const konto = () => FK.read();
 const writeK = k => { try { localStorage.setItem(FK.KEY, JSON.stringify(k)); return true; } catch (e) { return false; } };
 FK.persist();
@@ -1367,6 +1385,7 @@ function homeData(k) {
     apps: MN.APPS.map(a => {
       let sub;
       if (a.kind === 'lernen') { const t = L.today(k, a.id); sub = t.stars || t.tix ? `heute ⭐ ${t.stars}` + (t.tix ? `  🎟️ ${t.tix}` : '') : "Los geht's!"; }
+      else if (a.kind === 'musik') sub = 'Lieder und Tanzen';
       else sub = k.tix === 1 ? '🎟️ 1 Ticket' : `🎟️ ${k.tix} Tickets`;
       return { id: a.id, name: a.name, kind: a.kind, color: a.color, text: a.name, sub, icon: ICON[a.id] };
     }),
@@ -1377,6 +1396,7 @@ function greet(k) {
   const a = FROM && appOf(FROM), t = a && a.kind === 'lernen' ? L.today(k, a.id) : null;
   if (t && t.stars) return `Super geübt, ${k.name}! Heute ${t.stars} ⭐ in ${a.name}.`;
   if (FROM === 'flauschi-land') return `Schön war's in Flauschi Land! Was jetzt, ${k.name}?`;
+  if (FROM === 'musik') return `Das war schöne Musik! Was jetzt, ${k.name}?`;
   return L.hello(k.name) + ' Was machen wir heute?';
 }
 function home(o) {
@@ -1465,7 +1485,7 @@ function eltern() {
     <h3>Verdient je Fach</h3><table><tr><th>Fach</th><th>letzte 7 Tage</th><th>insgesamt</th><th>zuletzt</th></tr>${rows}</table>
     ${last ? `<h3>Letzte Buchungen</h3><table>${last}</table>` : ''}
     <p class="muted">Sterne und Tickets gibt es nur für echte Lernleistung in den Fächern. Das Menü bucht nur im Laden ab. Wie viele Runden Flauschi Land pro Tag erlaubt sind, stellen Sie in Flauschi Land unter „Eltern“ ein (jetzt: ${k.set.gameLimit}).</p>
-    ${MU ? `<h3>Musik (Menü und Flauschi Land)</h3><p>${[['aus', 'Aus'], ['leise', 'Leise'], ['mittel', 'Mittel'], ['laut', 'Laut']].map(([v, t]) => { const ms = MU.settings(), on = v === 'aus' ? !ms.on : ms.on && ms.lvl === v; return `<button class="btn ${on ? 'green' : 'alt'}" data-act="m-music" data-v="${v}" style="font-size:16px;padding:7px 14px">${t}</button>`; }).join(' ')}</p><p class="muted">Die Musik ist immer leiser als die Spieltöne. Die Einstellung gilt im Menü und in Flauschi Land. In den Lernapps gibt es keine Musik.</p>` : ''}
+    ${MU ? `<h3>Musik (Menü und Flauschi Land)</h3><p>${[['aus', 'Aus'], ['leise', 'Leise'], ['mittel', 'Mittel'], ['laut', 'Laut']].map(([v, t]) => { const ms = MU.settings(), on = v === 'aus' ? !ms.on : ms.on && ms.lvl === v; return `<button class="btn ${on ? 'green' : 'alt'}" data-act="m-music" data-v="${v}" style="font-size:16px;padding:7px 14px">${t}</button>`; }).join(' ')}</p><p class="muted">Die Musik ist immer leiser als die Spieltöne. Die Einstellung gilt im Menü und in Flauschi Land. In den Lernapps gibt es keine Musik. Der Musik-Garten hat eigene Einstellungen (Lautstärke, Schlaflied-Modus).</p>` : ''}
     <h3>Über die App</h3>
     <p>${(META.credits || []).map(c => esc(c[0]) + ': <b>' + esc(c[1]) + '</b>').join('<br>')}</p>
     <p class="muted">Version ${esc(META.version || '?')} (${esc(META.built || '')}). ${esc(META.note || '')}</p>
